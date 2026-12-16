@@ -1,0 +1,217 @@
+:root{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#202724;background:#f5f6f4;font-size:15px;line-height:1.5}*{box-sizing:border-box}body{margin:0}header{background:white;border-bottom:1px solid #dce1dc;padding:20px max(24px,calc((100% - 900px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:24px;letter-spacing:-.6px}h2{font-size:19px}h3{font-size:17px}header p{color:#65706a;margin:0}main{max-width:940px;margin:24px auto;padding:0 20px}section{background:#fff;border:1px solid #dce1dc;border-radius:12px;padding:22px;margin:16px 0}label{display:block;font-size:13px;font-weight:600;color:#434c46;margin:9px 0 12px}input,select,textarea{display:block;width:100%;font:inherit;background:#fff;color:#1d2420;border:1px solid #cbd3cc;padding:10px;border-radius:7px;margin-top:5px}textarea{resize:vertical}button,.primary{display:inline-block;background:#1e6046;color:white;font:600 14px/1.4 inherit;font-family:inherit;font-size:14px;font-weight:600;border:1px solid transparent;padding:10px 15px;border-radius:7px;cursor:pointer;text-decoration:none}button:disabled{opacity:.5;cursor:default}.secondary,.danger{background:white;color:#374a40;border:1px solid #cbd3cc}.danger{color:#a23333;font-size:12px}.two,.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.sectionHead,.actions,.toolbar,.candidateTop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.actions{justify-content:flex-start;margin:12px 0}.toolbar .saved{flex:1;max-width:400px;margin:0}.account{text-align:right;position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.account span{font-size:12px;color:#647069}.account details[open]{text-align:left}.account details[open]>*:not(summary){display:block;margin:8px 0}.account details{font-size:13px}.upload{background:#f4f7f4;border:1px dashed #b6c9b9;border-radius:8px;padding:16px;margin-bottom:12px}.upload input{background:white}details{margin:14px 0;color:#4a574e}summary{cursor:pointer;font-size:14px;font-weight:600}details[open] summary{margin-bottom:12px}.muted,small,footer{font-size:13px;color:#657069}small{display:block}.candidate{border-top:1px solid #e0e5e0;padding:18px 0}.candidate:first-child{margin-top:15px}.candidateTop{align-items:flex-start}.score{font-size:26px;font-weight:700;color:#205a42}.score small{font-size:11px;font-weight:400}.tag{display:inline-block;border:1px solid #d8ded8;border-radius:5px;padding:3px 7px;font-size:12px;margin:3px 5px 3px 0}.flag{background:#fff4da;border-color:#e5cc96;color:#6e5019}.evidence,.criteriaRow{border-top:1px solid #e1e5e1;padding:10px 0;font-size:13px}.evidence blockquote{margin:5px 0 5px 12px;border-left:2px solid #ccd5cd;padding-left:10px;color:#626a64}a{color:#235e46}#message{padding:12px 14px;border:1px solid #ccd9cd;background:#fff;border-radius:8px;white-space:pre-wrap;position:sticky;top:8px;z-index:2}#message.error{color:#a02f2f;border-color:#dbb4b4}footer{max-width:900px;margin:20px auto 36px;padding:0 20px}[hidden]{display:none!important}@media(max-width:620px){header{padding:15px;align-items:flex-start;flex-direction:column}.two,.three{grid-template-columns:1fr}section{padding:16px}.account{text-align:left}}
+
+/* Review before import. The scored list is the primary profile view. */
+#results, #import { scroll-margin-top: 16px; }
+#jumpResults, #jumpUpload, #import .sectionHead a {
+  font-size: 14px; font-weight: 600; text-underline-offset: 3px;
+}
+#results .resultsHead {
+  position: sticky; top: 0; z-index: 1; padding: 12px 0; margin-top: -12px;
+  background: #fff; border-bottom: 1px solid #e0e5e0;
+}
+.resultsHead h2, #import .sectionHead h2 { margin: 0; }
+#count { margin-right: auto; }
+#import .sectionHead { margin-bottom: 14px; }
+body:not(.working) #message { position: static; }
+body.working .resultsHead { position: static !important; }
+#results .two { margin: 9px 0; }
+#copyHint { margin: 10px 0; }
+#cards { margin-top: 12px; }
+#cards .compactCandidate, .publicLead {
+  position: relative; border-top: 1px solid #dfe6e1; padding: 0;
+  margin: 0; overflow-wrap: anywhere; scroll-margin-top: 65px;
+}
+#cards .compactCandidate:hover, .publicLead:hover { background: #f7faf8; }
+#cards .lastCopy, #cards .lastCopy:hover, .publicLead.lastCopy {
+  background: #eef7f1; box-shadow: inset 3px 0 #267153;
+}
+.profileTools {
+  display: flex; align-items: center; gap: 6px;
+}
+.profileTools .openProfile, .profileTools .copyFilename {
+  line-height: 20px; font-size: 13px; padding: 7px 9px;
+  text-align: center; white-space: nowrap; flex-shrink: 0;
+}
+.profileTools .openProfile { min-width: 114px; }
+.profileTools .copyFilename { min-width: 117px; }
+.profileTools .openProfile:hover { background: #164c37; }
+.profileTools .copyFilename:hover { border-color: #1e6046; }
+.compactCandidate .profileTools {
+  position: absolute; top: 16px; right: 6px; z-index: 0;
+}
+#cards .candidateDetails { margin: 0; }
+#cards .candidateDetails > summary {
+  display: flex; align-items: center; gap: 14px; height: 68px;
+  padding: 0 260px 0 10px; margin: 0; color: #202724; list-style: none;
+}
+.candidateDetails > summary::-webkit-details-marker { display: none; }
+.rowScore {
+  text-align: center; min-width: 62px; color: #205a42;
+  font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15;
+}
+.rowScore small { font-weight: 500; font-size: 10px; margin-top: 2px; }
+.rowPerson { flex: 1; min-width: 0; }
+.nameLine { display: flex; align-items: center; gap: 8px; }
+.nameLine strong, .rowSubtitle { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nameLine strong { font-size: 15px; font-weight: 650; }
+.pdfBadge { color: #1f603e; background: #ddf1e5; border-radius: 4px; flex: none; font-size: 11px; padding: 2px 6px; }
+.rowSubtitle { color: #52625a; font-weight: 400; font-size: 13px; }
+.expandIcon { color: #50705e; font-size: 22px; line-height: 1; }
+.candidateDetails[open] > summary .expandIcon { transform: rotate(90deg); }
+.candidateBody { padding: 16px; background: #f8faf8; border-radius: 8px; margin-bottom: 12px; }
+.profileText { white-space: pre-wrap; }
+.copyFeedback:not(:empty, .visuallyHidden) {
+  display: block; background: #fff5d9; color: #6c510b;
+  font-size: 13px; padding: 10px; margin-bottom: 8px;
+}
+.visuallyHidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; padding: 0; margin: -1px;
+}
+.publicLead { display: flow-root; padding: 10px 6px; }
+.publicLead .profileTools { float: right; margin: 4px 0 4px 12px; }
+.publicLead .copyFeedback:not(:empty, .visuallyHidden) { clear: both; }
+#publicLinks summary { overflow-wrap: anywhere; }
+:focus-visible { outline: 2px solid #267153; outline-offset: 2px; }
+@media (max-width: 730px) {
+  #cards .candidateDetails > summary {
+    height: 112px; padding: 0 6px 50px; gap: 8px;
+  }
+  .compactCandidate .profileTools { top: 64px; left: 8px; right: 8px; }
+  .profileTools .openProfile, .profileTools .copyFilename { flex: 1; min-width: 0; padding: 8px 5px; }
+  .publicLead .profileTools { float: none; margin: 4px 0 8px; }
+  .rowScore { min-width: 54px; font-size: 20px; }
+  .candidateBody { padding: 12px; }
+  .resultsHead { gap: 4px 10px; }
+  .resultsHead h2 { font-size: 17px; }
+  #count { order: 3; width: 100%; }
+  #results .two { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  #cards .compactCandidate { scroll-margin-top: 92px; }
+}
+@media (max-width: 390px) {
+  main { padding-inline: 9px; }
+  #results { padding-inline: 10px; }
+  .profileTools .openProfile, .profileTools .copyFilename { font-size: 12px; }
+}
+
+/* Server-side, one-user browser viewer (screenshots only). */
+.profileTools .serverProfile{white-space:nowrap;padding:7px 9px;font-size:13px}
+#cards .candidateDetails>summary{padding-right:390px}
+#remoteDialog{width:min(1360px,98vw);max-width:98vw;max-height:98vh;
+ border:1px solid #cbd3cc;border-radius:12px;padding:14px 16px;color:#202724;
+ background:#fff;box-shadow:0 20px 100px #0005}
+#remoteDialog::backdrop{background:#000a}
+#remoteDialog .remoteHead{display:flex;justify-content:space-between;align-items:center;
+ gap:14px;flex-wrap:wrap;border-bottom:1px solid #e0e5e0;padding-bottom:9px}
+#remoteDialog .remoteHeadActions{display:flex;gap:8px;flex-wrap:wrap}
+#remoteDialog .remoteHead p{margin:3px 0}
+#remoteDialog .remoteControls{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:10px 0}
+#remoteDialog .remoteControls label{margin:0;flex:1;min-width:160px}
+#remoteDialog .remoteControls input,#remoteDialog .remoteControls select{margin-top:3px}
+#remoteDialog .remoteViewport{max-height:calc(98vh - 240px);overflow:auto;background:#edf0ed}
+#remoteDialog #remoteScreen{display:block;width:100%;height:auto;cursor:crosshair;user-select:none}
+#remoteStatus.error{color:#a02f2f}
+@media(max-width:730px){
+ #cards .candidateDetails>summary{height:150px;padding:0 6px 86px}
+ .compactCandidate .profileTools{top:61px;flex-wrap:wrap}
+ .profileTools .serverProfile{flex:1;min-width:100px}
+ #remoteDialog{padding:9px}
+ #remoteDialog .remoteViewport{max-height:calc(98vh - 320px)}
+}
+
+/* Three actions must not cover the click target of the collapsed result. */
+#cards .compactCandidate .profileTools .openProfile,
+#cards .compactCandidate .profileTools .copyFilename,
+#cards .compactCandidate .profileTools .serverProfile {
+  min-width:0;
+  font-size:11px;
+  padding:6px 5px;
+  line-height:18px;
+}
+#cards .compactCandidate .profileTools {gap:4px;}
+#cards .candidateDetails>summary {padding-right:290px;}
+@media (max-width:730px) {
+  #cards .candidateDetails>summary {padding:0 6px 86px;}
+  #cards .compactCandidate .profileTools .openProfile,
+  #cards .compactCandidate .profileTools .copyFilename,
+  #cards .compactCandidate .profileTools .serverProfile {flex:1;min-width:0;}
+}
+
+/* Fix: show the full remote browser image instead of cropping login controls. */
+#remoteDialog[open] {
+  display: flex;
+  flex-direction: column;
+  height: 98dvh;
+  max-height: 98dvh;
+  overflow: hidden;
+}
+#remoteDialog .remoteHead,
+#remoteDialog #remoteStatus,
+#remoteDialog .remoteControls,
+#remoteDialog > p:last-of-type { flex: 0 0 auto; }
+#remoteDialog .remoteControls { max-height: 28dvh; overflow-y: auto; }
+#remoteDialog .remoteViewport {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 100px;
+  max-height: none;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+}
+#remoteDialog #remoteScreen {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  cursor: crosshair;
+}
+#remoteDialog > p:last-of-type { margin: 8px 0 0; }
+#remoteDialog .remoteControls .remotePage { padding-inline: 9px; }
+@media(max-width:730px) {
+  #remoteDialog .remoteControls { max-height: 34dvh; }
+  #remoteDialog .remoteViewport { min-height: 100px; }
+}
+
+/* Downloaded-PDF queue: files remain local until explicitly selected for AI review. */
+#downloadQueue{margin:0 0 24px;padding-bottom:20px;border-bottom:1px solid #dce1dc}
+#downloadQueue h3{margin:0 0 8px}
+#downloadQueue .queueRow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;
+  border-top:1px solid #e3e8e3;padding:11px 2px}
+#downloadQueue .queueRow:last-child{border-bottom:1px solid #e3e8e3}
+#downloadQueue .queueSelect{flex:1 1 300px;display:flex;align-items:center;
+  gap:10px;margin:0;min-width:200px;cursor:pointer;font-size:14px}
+#downloadQueue .queueSelect strong{display:block;overflow-wrap:anywhere}
+#downloadQueue .queueSelect small{font-weight:400}
+#downloadQueue .downloadCheck{display:inline-block;flex:none;min-width:17px;
+  width:17px;height:17px;margin:0;vertical-align:middle;accent-color:#1e6046}
+#downloadQueue .queueDownload{white-space:nowrap;font-size:13px}
+#downloadQueue .queueConfirm{flex:0 0 100%;display:flex;gap:8px;
+  align-items:center;margin:0;padding:7px 10px;background:#f4f6f4;
+  border-radius:5px;font-weight:400}
+#downloadQueue .queueNotice{flex:0 0 100%;padding-left:26px;overflow-wrap:anywhere}
+#downloadQueue>label{display:flex;align-items:flex-start;gap:9px;font-weight:400}
+#downloadedStatus{white-space:pre-wrap}
+
+/* Pending PDF downloads are not yet analyzed; distinguish from prior PDF scores. */
+.pdfBadge.queuePdfBadge{color:#69551d;background:#fff1d1;}
+
+#downloadQueue .queueRow.justSaved { background: #eaf6ed; border-left:3px solid #1e6046; padding-left:9px; }
+#downloadToast:not([hidden]) {position:fixed; z-index:100; bottom:18px; right:18px; left:auto;
+  max-width:min(550px,calc(100vw - 36px)); padding:14px 18px; border-radius:9px;
+  background:#fff; border:2px solid #1e6046; color:#173e2e;
+  box-shadow:0 10px 38px #0003; text-align:left; font-size:14px;}
+#downloadToast.error:not([hidden]) {border-color:#a23333; color:#a23333;}
+
+#pageImport {padding:12px 14px;background:#f2f6f3;border-radius:8px;margin:12px 0 20px}
+#pageImport summary {font-weight:600;cursor:pointer;color:#1e6046}
+#pageImport p {margin:8px 0 0;overflow-wrap:anywhere}
+#pageImport .pageError {color:#972c23}
+#reviewList {max-height:340px;overflow:auto}
+#reviewList>div {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border-bottom:1px solid #e1e8e4}
+#reviewList>div:nth-child(odd){background:#f5f8f6}
+#reviewList strong{overflow-wrap:anywhere}
+#reviewList b{white-space:nowrap;color:#205643;font-variant-numeric:tabular-nums}
+#reviewZip[inert]{opacity:.5}

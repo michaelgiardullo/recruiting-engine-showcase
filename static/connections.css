@@ -1,0 +1,60 @@
+body[data-view="advanced"] #goConnections {display:none}
+.navWrap {flex-wrap:wrap}
+#connections {width:min(830px,94vw);max-width:94vw;max-height:92dvh;overflow-wrap:anywhere;
+  padding:24px;border:0;border-radius:17px;color:#19332c;box-shadow:0 15px 55px #10261f35}
+#connections::backdrop {background:#10261f73}
+#connectionActions {display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+#connections h2 {font-size:24px;letter-spacing:-.6px;margin:0}
+#connections p,#connections small {display:block;color:#51655f;margin:6px 0;font-size:14px}
+#connectionImport {background:#edf6f0;padding:12px 16px;border-radius:10px;margin:15px 0}
+#connectionImport summary,#connectionRows a {color:#125747;font-weight:650;cursor:pointer}
+#connectionsForm,#connectionFilters {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) auto;align-items:end;gap:12px}
+#connectionFilters {grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+#connectionsForm label,#connectionFilters label {min-width:0;font-size:14px}
+#connectionsForm button {margin-bottom:12px}
+#listFile {padding:8px}
+#connectionNote {color:#125747;font-weight:600;font-size:14px}
+#connections #removeList {color:#983a31}
+#connectionRows {max-height:47dvh;overflow:auto;margin-top:10px}
+#connectionRows>div {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 3px;border-top:1px solid #dce5df}
+#connectionRows a {flex:none;font-size:14px;padding:6px 0}
+#connectionRows small {margin:3px 0 0;font-size:13px}
+#connectionPages {margin-top:12px}
+@media(max-width:650px){
+  #connections {padding:16px}
+  #connections h2 {font-size:19px}
+  #connectionsForm,#connectionFilters {display:block}
+  #connectionRows>div {display:block}
+  #connectionRows a {display:inline-block}
+  #connectionRows {max-height:none}
+  #mainNav button:not(#returnRecruiter) {flex:1 1 42%;justify-content:center}
+}
+
+#stopDetails {margin:12px 0}
+#stopDetails summary {cursor:pointer;font-weight:600}
+#publicViews img,#stopView:not([hidden]) {display:block;width:100%;height:auto;border:1px solid #d5e4dd;margin:6px 0 14px;border-radius:8px}
+body[data-files-only] :is(#queueViewer,#retestProfile,#pdfBatch) {display:none!important}
+#pdfChecklist {display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:8px 0}
+#pdfChecklist[hidden] {display:none}
+#pdfChecklist p {flex:1 1 280px}
+#connectionRows .pdfReason {font-weight:600;color:#814300}
+#profileBatch .localCheck {display:flex;align-items:center;gap:8px;margin:12px 0}
+#upgradePartial {width:auto;flex:none}
+@media(min-width:651px){#connectionFilters {grid-template-columns:2fr 1fr 1fr}}
+
+body[data-files-only] :is(#queueOpen,#queueCollect) {display:none!important}
+#pdfInbox label {display:block;font-size:14px;margin:15px 0}
+#inboxJob {width:100%;max-width:100%;text-overflow:ellipsis}
+#pdfInbox .actions {margin:12px 0;flex-wrap:wrap}
+#inboxList {overflow:auto;max-height:35dvh;border-block:1px solid #d3e1dc}
+#inboxList>div {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 2px}
+#inboxList>div+div {border-top:1px solid #edf2ef}
+#inboxList a {flex:none;font-size:14px}
+#inboxList small {margin:0}
+#inboxList .saved {color:#17644c;font-weight:600}
+#inboxErrors {max-height:12dvh;overflow:auto;color:#963d21;font-size:14px;margin:8px 0}
+#pdfInbox #inboxCount {font-weight:650;color:#16493b;margin:14px 0 8px}
+
+#inboxList>div {flex-wrap:wrap}
+#inboxList strong {flex:1 1 155px;overflow-wrap:anywhere}
+#inboxList button {white-space:nowrap}

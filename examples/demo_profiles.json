@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Sample Candidate A",
+    "location": "Tokyo, Japan",
+    "current_title": "Implementation Manager",
+    "current_company": "Example Payments",
+    "previous_title": "Project Manager",
+    "previous_company": "Example Software",
+    "profile_text": "Led payment platform implementations across multiple teams.\nCoordinated engineering and business stakeholders.\nManaged project schedules, risks and dependencies.\nLed API integrations with merchants.\nLanguages: English, Japanese."
+  },
+  {
+    "name": "Sample Candidate B",
+    "location": "Tokyo, Japan",
+    "current_title": "Project Manager",
+    "current_company": "Example Bank",
+    "previous_title": "Business Analyst",
+    "previous_company": "Example Consulting",
+    "profile_text": "Coordinated stakeholders across banking projects.\nManaged project schedules and dependencies.\nLanguages: English."
+  },
+  {
+    "name": "Sample Candidate C",
+    "location": "Tokyo, Japan",
+    "current_title": "Technical Coordinator",
+    "current_company": "Example Technology",
+    "profile_text": "決済システムの導入プロジェクトを担当しました。\nSupported API integrations."
+  }
+]

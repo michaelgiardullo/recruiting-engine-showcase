@@ -1,0 +1,187 @@
+/* Recruiter workspace. Advanced settings keep the original tools and DOM state. */
+body:not([data-view="advanced"]) :is(header,footer,#message,.toolbar,#role,#results,#import,#review,#modelNote,#analyze,#welcome h2),
+body:not([data-view="advanced"]):not([data-view="new"]) #welcome,
+body[data-view="advanced"] :is(#desk,#access,.simple,#goNew,#goHome,#goAdvanced,header>div:first-child) {display:none!important}
+body[data-view="advanced"] header {justify-content:flex-start}
+#mainNav {background:#fff;border-bottom:1px solid #dce5df}
+.navWrap,.brand,#mainNav button {display:flex;align-items:center}
+.navWrap {gap:6px;max-width:1120px;margin:auto;padding:15px 24px}
+.brand {gap:11px;font-weight:720;font-size:19px;letter-spacing:-.6px;margin-right:auto;color:#153c32}
+#mainNav button,.linkButton {background:transparent;border:none;color:#4b605a;gap:7px;padding:10px 14px}
+#mainNav button:is(:hover,[aria-pressed="true"]),.linkButton:hover {background:#e5f3eb;color:#135c45}
+body:not([data-view="advanced"]) {background:#f5f7f5;color:#19332c;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body:not([data-view="advanced"]) main {max-width:1050px;margin:0 auto;padding:42px 25px}
+body:is([data-view="new"],[data-view="work"]) main {max-width:820px}
+#desk,#welcome,#personDialog,#access {overflow-wrap:anywhere}
+#desk h1 {font-size:clamp(27px,4vw,35px);line-height:1.2;letter-spacing:-1.2px;margin:0 0 8px}
+#desk h2 {font-size:20px;margin:0;letter-spacing:-.5px}
+.line,#access,.drawerTop,.drawerBottom {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+#desk p,#access p {color:#51655f;margin:0}
+#desk .eyebrow,#personRank {font-size:12px;font-weight:700;letter-spacing:1.25px;color:#22674f;text-transform:uppercase;margin-bottom:7px}
+body:not([data-view="advanced"]) :is(button,.primary) {transition:background .15s ease;min-height:42px;line-height:1.45}
+body:not([data-view="advanced"]) :is(button,.primary):not(.secondary,.linkButton,.rankRow,.jobRow,#mainNav button) {background:#12604b}
+body:not([data-view="advanced"]) :is(button,.primary):not(.secondary,.linkButton,.rankRow,.jobRow,#mainNav button):hover {background:#094834}
+body:not([data-view="advanced"]) :is(button,input,select,a,textarea,summary):focus-visible {outline:3px solid #409d83;outline-offset:3px}
+body:not([data-view="advanced"]) :is(section,#savedSearches,#rankings,#access) {background:white;border:1px solid #dce4df;border-radius:15px;box-shadow:0 3px 7px #14392e05}
+body:not([data-view="advanced"]) section {padding:25px;margin:22px 0}
+#deskMessage,#access {padding:14px 18px;background:#e2f2e8;border-radius:10px;margin-bottom:20px}
+#deskMessage.problem,.attention {background:#fff3dc;color:#795018}
+#steps {display:flex;align-items:center;gap:12px;margin-bottom:30px;font-weight:600;font-size:14px;color:#61726d;counter-reset:step}
+#steps span {display:flex;align-items:center;gap:8px}
+#steps span::before {counter-increment:step;content:counter(step);font-size:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#e2e8e4}
+#steps span[aria-current] {color:#105840}
+#steps span[aria-current]::before {background:#125747;color:white}
+#steps i {height:1px;background:#d5dfd9;flex:1}
+body[data-view="new"] #welcome .upload {margin:0 0 12px;background:#f0f8f4;border-color:#8fbca6;font-size:15px}
+#jdFile::file-selector-button {color:#154c39;background:#e0efe7;border:0;padding:6px 11px;border-radius:5px;margin-right:12px;font-weight:600;cursor:pointer}
+body[data-view="new"] #welcome .two {gap:18px}
+body[data-view="new"] #welcome :is(input,select,textarea) {font-size:15px;font-weight:400}
+body[data-view="new"] #welcome input {min-width:0}
+#docState,.fine,#desk .fine {color:#586b65;font-size:13px}
+#privacy {text-align:center;margin:28px auto 0}
+#savedSearches,#rankings {margin-top:22px;overflow:hidden}
+#savedSearches>p,.empty {padding:24px}
+.jobRow,.rankRow,.rankHead {display:grid;align-items:center;gap:18px;border:none;background:white;color:#234138;font-weight:400;text-align:left;width:100%;border-radius:0}
+.jobRow {grid-template-columns:1.1fr 1fr 90px;padding:23px 26px}
+.jobRow strong,.rankRow strong {display:block;font-size:16px;color:#132e25}
+.jobRow b {font-size:13px;font-weight:500}
+.jobRow>* ,.rankRow>* {min-width:0;overflow-wrap:anywhere}
+.jobRow+.jobRow,.rankRow {border-top:1px solid #e5ebe7}
+.jobRow:hover,.rankRow:hover {background:#eff8f3}
+.jobRow:focus-visible,.rankRow:focus-visible {outline-offset:-3px!important}
+.resume {font-weight:650;color:#12604b;text-align:right}
+#desk progress {width:100%;min-width:0;height:7px;display:block;border:0;border-radius:8px;overflow:hidden;background:#e8eeeb;accent-color:#218360}
+#desk progress::-webkit-progress-bar {background:#e8eeeb}
+#desk progress::-webkit-progress-value {background:#218360;border-radius:8px}
+.jobNumbers progress {margin-top:10px}
+#requirements {margin:14px 0 20px}
+#requirements summary {color:#176047}
+#criteriaList p {padding:.35em 0;font-size:14px}
+#criteriaList b,.proof small {text-transform:capitalize}
+#progressLines {padding:8px 0 10px}
+.metric {display:grid;grid-template-columns:165px minmax(50px,1fr) 85px;gap:16px;align-items:center;margin:16px 0}
+.metric b {text-align:right;font-variant-numeric:tabular-nums}
+#desk #activity {color:#176047;font-weight:550;font-size:14px}
+.workCard .actions {margin-bottom:0}
+#pendingList {max-height:310px;overflow:auto;margin:12px 0;border-block:1px solid #dee7e2}
+.pendingRow {display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 4px}
+.pendingRow+.pendingRow {border-top:1px solid #eef2ef}
+#pendingCard label {margin:0;display:flex;align-items:center;gap:10px;font-size:14px;flex:1;cursor:pointer}
+#pendingCard input {width:18px;height:18px;flex:none;margin:0;accent-color:#12604b}
+#pendingCard .consent {margin:18px 0;font-weight:400}
+#pendingCard .attention {flex-basis:100%;padding:8px}
+.pendingRow a,#personInfo a {font-size:14px;text-underline-offset:3px}
+#resultBar {display:grid;grid-template-columns:minmax(0,1fr) minmax(166px,200px) minmax(178px,220px);gap:12px;margin-top:15px}
+.rankRow,.rankHead {grid-template-columns:44px 1fr minmax(88px,.65fr) 1.2fr 1.1fr 77px;padding:16px 18px}
+.rankHead {background:#e7eeea;color:#415b51;font-weight:600;font-size:13px;padding-block:12px}
+.rankHead span:last-child {text-align:right}
+.rankNo {color:#576c65;font-size:14px}
+.lang span {display:block;font-size:13px}
+.mark {font-weight:700;color:#105840;font-size:19px;text-align:right}
+.mark small {display:inline;font-weight:400;font-size:11px}
+#desk #reportHint {margin:16px 0}
+#personDialog,#collectDialog {border:none;box-shadow:0 16px 80px #123b3033;color:#15372c}
+#collectDialog {width:min(92vw,475px);border-radius:16px;padding:24px}
+#personDialog::backdrop,#collectDialog::backdrop {background:#09281f60}
+#personDialog {margin:0 0 0 auto;width:min(100vw,540px);max-width:100vw;height:100dvh;max-height:100dvh;overflow:auto;padding:0}
+.drawerTop,.drawerBottom {position:sticky;background:white;padding:14px 24px;z-index:1}
+.drawerTop {top:0;border-bottom:1px solid #dee7e2}
+.drawerBottom {bottom:0;border-top:1px solid #dee7e2}
+#personInfo {padding:24px}
+#personInfo h2 {font-size:28px;margin:0}
+#personInfo h3 {margin:20px 0 6px}
+#personInfo .attention {padding:10px}
+#personInfo blockquote {margin:7px 0 16px;border-left:3px solid #90baa9;color:#405b51;padding:3px 12px;font-size:14px;white-space:pre-wrap}
+.proof {border-top:1px solid #dce5df;padding:14px 0}
+@media(max-width:720px){
+  .navWrap {flex-wrap:wrap;padding:12px;gap:2px;justify-content:space-between}
+  .brand {width:100%;margin:0 0 6px}
+  #mainNav button {font-size:13px;padding:8px}
+  #mainNav button svg {display:none}
+  body:not([data-view="advanced"]) main {padding:22px 14px}
+  body:not([data-view="advanced"]) section {padding:16px}
+  #steps {font-size:12px;gap:5px;margin-bottom:24px}
+  #steps span {gap:4px}
+  #steps span::before {width:20px;height:20px}
+  body[data-view="new"] #welcome .two {grid-template-columns:1fr;gap:0}
+  .jobRow {grid-template-columns:1fr auto;padding:16px;gap:12px}
+  .jobNumbers {grid-area:2/1/3/3}
+  .metric {grid-template-columns:1fr auto;font-size:14px;gap:6px}
+  .metric progress {grid-area:2/1/3/3}
+  .rankHead {display:none}
+  .rankRow {grid-template-columns:45px 1fr auto;padding:14px;gap:6px}
+  .rankRow>.origin,.rankRow>:nth-child(4),.lang {grid-column:2/-1}
+  .rankRow>.origin::before {content:"Source · ";color:#52685f}
+  .rankNo {font-size:12px}
+  .mark {grid-column:3;grid-row:1}
+  #resultBar {grid-template-columns:1fr}
+  #downloads {gap:8px}
+  #downloads .primary {font-size:13px;padding:9px}
+}
+
+/* Settings are editable only in Advanced settings. The saved snapshot is read-only. */
+body:not([data-view="advanced"]) #modelSettings {display:none}
+#modelSettings {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 20px;align-items:center;padding:18px 20px;background:white;border:1px solid #dce4df;border-radius:12px;margin-bottom:14px}
+#modelSettings label {margin:0;min-width:0}
+#modelSettings select {font-size:14px;font-weight:500}
+#modelSettings>div,#thinkingHelp {grid-column:1/-1}
+@media(max-width:900px){#modelSettings {grid-template-columns:repeat(2,minmax(0,1fr))}}
+.infoActions {display:flex;align-items:baseline;gap:6px 22px;flex-wrap:wrap;margin:10px 0 18px}
+.infoActions #requirements {margin:0}
+.infoActions #requirements[open] {flex-basis:100%}
+#showSearchInfo {padding:6px 0;color:#125747;text-decoration:underline;text-underline-offset:4px}
+#searchInfo {width:min(94vw,780px);max-width:100vw;max-height:90dvh;padding:0;border:none;border-radius:16px;box-shadow:0 18px 80px #153b3130;color:#19332c;overflow-wrap:anywhere}
+#searchInfo[open] {display:flex;flex-direction:column}
+#searchInfo::backdrop {background:#09281f60}
+.infoTop {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 24px 12px}
+.infoTop h2 {margin:0;font-size:21px;line-height:1.3}
+#dismissInfo {flex:none}
+#infoButtons {padding:0 18px;display:flex;gap:12px;border-bottom:1px solid #dce4df}
+#searchInfo #infoButtons button {background:white;color:#52665f;border-radius:0;border-bottom:3px solid transparent;padding:10px 6px}
+#searchInfo #infoButtons button[aria-pressed="true"] {color:#125747;border-bottom-color:#197354}
+#descriptionPane,#configurationPane {padding:20px 24px 26px;margin:0;overflow:auto;overscroll-behavior:contain}
+#jdCaption {font-weight:600;color:#4b655c;font-size:14px}
+#savedDescription,#analysisDescription,#configurationPane dd {white-space:pre-wrap;line-height:1.65}
+#configurationPane {display:grid;grid-template-columns:minmax(125px,30%) 1fr}
+#configurationPane>* {padding:10px 0;margin:0;border-bottom:1px solid #e5ebe7;min-width:0}
+#configurationPane dt {font-size:14px;color:#51655f;font-weight:600;padding-right:14px}
+@media(max-width:650px){
+  #modelSettings,#configurationPane {grid-template-columns:1fr}
+  #thinkingHelp {grid-column:1}
+  #configurationPane dt {border:none;padding-bottom:0}
+  #configurationPane dd {padding-top:2px}
+  .infoTop,#descriptionPane,#configurationPane {padding:15px}
+  #infoButtons {gap:6px;padding:0 9px}
+  #searchInfo #infoButtons button {font-size:13px}
+}
+
+/* Recruiter account strip */
+#accountStrip {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:stretch;
+  margin:0 0 25px;background:#fff;border:1px solid #dce5df;border-radius:14px}
+.accountItem,.accountActions {display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.accountItem {padding:12px 16px;gap:6px 12px;justify-content:space-between;min-width:0}
+#linkedinAccount {border-left:1px solid #e2ebe6}
+.accountInfo {flex:1 1 120px;min-width:0}
+.accountInfo strong,.accountInfo span {display:block;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.accountInfo span {color:#4b605a}
+.accountInfo strong::before {content:"";display:inline-block;margin:0 7px 1px 0;width:8px;height:8px;
+  background:#9ba9a4;border-radius:50%}
+.accountInfo strong.signedIn::before {background:#168555;box-shadow:0 0 0 3px #e0f3e9}
+#accountStrip button {padding:8px 10px;font-size:13px;white-space:nowrap}
+#accountStrip #linkedinRefresh {display:inline-flex;align-items:center;justify-content:center}
+#accountStrip #linkedinLogout {color:#93422c}
+#desk #linkedinNote {grid-column:1/-1;border-top:1px solid #e2ebe6;padding:9px 16px;font-size:13px;color:#7a481e}
+@media(max-width:720px){
+  #accountStrip {grid-template-columns:minmax(0,1fr);margin-bottom:16px}
+  .accountItem {padding:11px 14px}
+  #linkedinAccount {border-left:0;border-top:1px solid #e2ebe6}
+}
+
+.searchDescription {display:block;margin:0 0 16px}
+.searchDescription input,#descriptionEditor input {display:block;width:100%;margin:5px 0 12px}
+#descriptionEditor {margin-block:12px}
+#jobDescription,.jobDescription {color:#155944;font-weight:600}
+#manualList {max-height:42dvh;overflow:auto}
+#manualList>div {display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 0;border-top:1px solid #e0e9e4}
+#manualList button {flex:none}
+#manualList small {display:block}

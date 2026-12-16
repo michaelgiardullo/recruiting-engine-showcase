@@ -1,0 +1,51 @@
+.localPanel {border:none;border-radius:16px;padding:24px;color:#19332c;width:min(800px,94vw);max-width:94vw;max-height:92dvh;overflow-wrap:anywhere}
+.localPanel::backdrop {background:#10261f73}
+.localPanel h2 {margin:0;letter-spacing:-.6px;font-size:23px}
+.localPanel p,.localPanel small {color:#526860;margin:6px 0;font-size:14px}
+.localPanel summary,.localPanel a,#profileBatch summary {color:#125747;font-weight:600;cursor:pointer}
+.localPanel .localCheck {display:flex;gap:9px;align-items:center;font-size:14px}
+.localCheck input {margin:0;flex:none;width:18px;height:18px;accent-color:#12604b}
+#localLimit,#localExternal {display:inline-block;width:88px;margin:0 0 0 8px}
+#localStatus,#batchNote,#attachError {background:#edf6f0;padding:12px 14px;border-radius:9px;margin:10px 0}
+#batchNote:empty,#attachError:empty {display:none}
+#localRows {max-height:41dvh;overflow:auto}
+.localHit {padding:10px 5px;border-top:1px solid #dce5df}
+.localHit .localCheck {font-size:16px;margin:4px 0}
+.localHit a,.localHit details {font-size:14px}
+.localHit summary {padding:8px 0}
+.localHit blockquote {border-left:3px solid #94c4af;white-space:pre-wrap;margin:8px 0 18px;padding-left:12px}
+.profileActions {display:flex;flex-direction:column;align-items:flex-start;flex:none}
+#connectionRows .profileActions button {padding:0}
+#profileBatch {margin-bottom:12px}
+#batchErrors {white-space:pre-wrap;max-height:150px;overflow:auto}
+@media(max-width:650px){
+  .localPanel {padding:16px}
+  .localPanel h2 {font-size:19px}
+  #localRows {max-height:none}
+  .profileActions {flex-direction:row;align-items:center;gap:16px}
+  #localFilters {gap:4px 12px}
+  #localFilters label {margin:4px 0}
+}
+
+#connectionNote {white-space:pre-line}
+#fileOwners {grid-column:1/-1;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}
+.roleMentions,#catalogueNote {font-size:14px;color:#255c49}
+#collectionBanner:not([hidden]) {display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 20px;background:#e2f2e8;color:#125747}
+#collectionStatus {flex:1 1 260px;overflow-wrap:anywhere}
+#collectionMeter {width:100%;accent-color:#12604b}
+#collectionCurrent {font-weight:650;margin:8px 0}
+#connectionQueue .actions {display:flex;gap:8px;flex-wrap:wrap}
+#connectionQueue textarea {font:inherit;line-height:1.5;width:100%;min-height:190px}
+#skippedList p {overflow-wrap:anywhere}
+#queueCsv:not([hidden]),#removedCsv:not([hidden]) {display:inline-block;margin:10px 0;font-weight:650;color:#125747}
+#queueState {color:#125747;font-weight:600}
+
+#collectionBanner {position:sticky;top:0;z-index:10;font-size:14px;border-block:1px solid #5eac88}
+#collectionBanner[data-tone="error"]:not([hidden]) {background:#fff1ed;border-color:#c74539;color:#972819}
+#collectionBanner[data-tone="paused"]:not([hidden]) {background:#fff7e6;border-color:#cb963b;color:#75501c}
+#collectionBanner button {min-height:32px!important;padding:5px 10px;font-size:14px}
+#backgroundJobs section {display:grid;gap:12px}
+#backgroundJobs a {color:#125747;font-weight:600}
+#jobRunMeter {width:100%;accent-color:#12604b}
+#backgroundJobs [data-tone="error"] {color:#972819}
+body[data-view="advanced"] #goJobs {display:none}

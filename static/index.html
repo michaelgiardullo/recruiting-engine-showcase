@@ -1,0 +1,421 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recruiting Engine</title><link rel="stylesheet" href="/static/style.css?v=15"><script src="/static/pdf_names.js" defer></script><script src="/static/app.js?v=42" defer></script><script src="/static/outstanding_pdfs.js?v=43" defer></script><script src="/static/remote_browser.js?v=44" defer></script><script src="/static/linkedin_account.js?v=42" defer></script><script src="/static/download_queue.js?v=35" defer></script><script src="/static/recruiter_review.js?v=24" defer></script><script src="/static/pdf_profiles.js" defer></script><script src="/static/search_preview.js" defer></script><link rel="stylesheet" href="/static/workspace.css?v=42"><script src="/static/workspace.js?v=43" defer></script><script src="/static/search_details.js?v=42" defer></script><link rel="stylesheet" href="/static/connections.css?v=42"><script src="/static/connections.js?v=41" defer></script><script src="/static/connection_collection.js?v=41" defer></script><link rel="stylesheet" href="/static/retrieval.css?v=39"><script src="/static/retrieval.js?v=41" defer></script><script src="/static/pdf_inbox.js?v=42" defer></script></head><body data-files-only data-view="loading">
+<nav id="mainNav" aria-label="Workspace">
+  <div class="navWrap">
+    <div class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#125747"/><circle cx="14" cy="13" r="5" fill="#c2f0cf"/><path d="M6 27a8 8 0 0 1 16 0" fill="#c2f0cf"/><path d="m21 17 3 3 6-7" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Recruiting Engine</div>
+    <button id="goNew">New search</button>
+    <button id="goHome">My searches</button>
+    <button id="goConnections" aria-haspopup="dialog">Connections</button>
+    <button id="goJobs">Jobs</button>
+    <button id="goAdvanced"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>Advanced settings</button>
+    <button id="returnRecruiter" hidden>← Recruiter mode</button>
+  </div>
+</nav>
+<div id="collectionBanner" hidden>
+  <strong id="collectionStatus" role="status"></strong>
+  <button class="secondary" id="collectionView">View progress</button>
+  <button class="linkButton" id="collectionDismiss" hidden>Dismiss</button>
+</div>
+<dialog class="localPanel" id="profileEditor" aria-labelledby="editName">
+  <div class="line"><h2 id="editName"></h2><button class="secondary" id="cancelText">Cancel</button></div>
+  <button type="button" id="retestProfile" hidden>Retest profile</button>
+  <label>Choose a saved profile<input type="file" id="profileFile" accept=".pdf,.txt,.htm,.html"></label>
+  <label>Review or paste the profile text<textarea id="attachedText" rows="10"></textarea></label>
+  <label class="localCheck"><input id="confirmText" type="checkbox">I verified this is the correct person and can save this text.</label>
+  <button id="saveText" disabled>Save profile text</button>
+  <div id="attachError" role="status"></div>
+</dialog>
+<dialog class="localPanel" id="localResults" aria-labelledby="localTitle">
+  <div class="line"><h2 id="localTitle">Saved profiles</h2><button class="secondary" id="closeLocal">Close</button></div>
+  <p id="localRole"></p>
+  <div class="actions" id="localFilters">
+    <label>Connections<input type="number" min="0" step="1" id="localLimit" value="50" required></label>
+    <label>Saved public profiles<input type="number" min="0" step="1" id="localExternal" value="50" required></label>
+    <button id="repeatLocal" class="secondary">Search again</button>
+  </div>
+  <small>Set either count to 0 to skip that source. A combined search returns each profile once.</small>
+  <div id="localStatus" role="status"></div>
+  <button id="pauseLocal" class="secondary" hidden>Pause</button>
+  <div id="localMatches" hidden>
+    <div class="line"><strong>Closest passages first</strong><button id="selectLocal" class="linkButton">Select all</button></div>
+    <p id="localReviewMode"></p>
+    <div id="localRows"></div>
+    <label class="localCheck"><input type="checkbox" id="localConsent">I’m authorized to send the selected profiles to ChatGPT for detailed review.</label>
+    <button id="analyzeLocal" disabled>Analyze selected</button>
+  </div>
+</dialog>
+<dialog class="localPanel" id="connectionQueue" aria-labelledby="queueTitle">
+  <div class="line"><h2 id="queueTitle">Test one profile</h2><button id="queueClose" class="secondary">Close</button></div>
+  <div id="queueSetup">
+    <label>Connection list<select id="queueList"></select></label>
+    <div id="queueChoose">
+      <label>Person to test<select id="queuePerson" disabled><option value="">Choose a person</option></select></label>
+      <small id="queueUrl"></small>
+    </div>
+    <div id="queueCount"></div>
+    <p id="queueAccess">Signed-out public pages only. LinkedIn prohibits automated copying and may restrict access. Continue only with permission.</p>
+    <p id="removalRule">Restricted or incomplete pages stay in Connections under Needs PDF. Site warnings stop the run.</p>
+    <label class="localCheck"><input type="checkbox" id="queueConsent">I have permission to collect these profiles and understand the access risk.</label>
+  </div>
+  <p id="queueState" role="status"></p>
+  <div id="publicViews" hidden>
+    <small id="publicViewLabel">First view</small><img id="publicFirst" alt="First signed-out view">
+    <div id="publicDismissed" hidden><small>After closing the optional prompt</small><img id="publicAfter" alt="After closing the prompt"></div>
+  </div>
+  <div id="collectionProgress" hidden>
+    <progress id="collectionMeter" aria-label="Profiles processed"></progress>
+    <div id="collectionCurrent"></div>
+    <p id="collectionHelp" hidden></p>
+    <details id="stopDetails" hidden>
+      <summary>See the page at the stop</summary>
+      <small id="stopViewNote" role="status"></small>
+      <img id="stopView" alt="Signed-out page when collection stopped" hidden>
+    </details>
+  </div>
+  <div class="actions">
+    <button id="queueStart" disabled>Test one profile</button>
+    <button id="queueRemaining" hidden>Start background collection</button>
+    <button class="secondary" id="queuePause" hidden>Pause</button>
+    <button id="queueResume" hidden>Resume</button>
+    <button class="secondary" id="queueViewer" disabled>View profile in app</button>
+    <button class="secondary" id="queueSkip" hidden>Skip this person</button>
+    <button class="secondary" id="queueStop" hidden>End run</button>
+    <button id="queueNeedsPdf" hidden>View Needs PDF</button>
+    <button class="secondary" id="queueBackground" hidden>Work in background</button>
+  </div>
+  <p id="queueIssues"></p>
+  <div id="queuePreview" hidden>
+    <label><span id="queueSampleName">Extracted text</span><textarea id="queueSampleText" rows="9" readonly></textarea></label>
+    <button id="queueReplace" hidden>Replace saved text</button>
+  </div>
+  <details id="collectionSkipped" hidden><summary>Skipped profiles to retry</summary><div id="skippedList"></div></details>
+  <a href="/api/connections/removed.csv" id="queueCsv" download hidden>Download removed connections CSV</a>
+</dialog>
+<dialog id="pdfInbox" class="localPanel" aria-labelledby="inboxTitle">
+  <div class="line"><h2 id="inboxTitle">Save profile PDFs</h2><button id="inboxClose" class="secondary">Close</button></div>
+  <p id="inboxSource"></p>
+  <label>Job description<select id="inboxJob"></select></label>
+  <div id="inboxBody" hidden>
+    <p>Choose <b>Open profile</b>, then <b>Save PDF</b> in the app browser. The original goes into this search’s database. You can analyze it later.</p>
+    <div class="actions">
+      <input type="file" id="inboxFiles" accept=".pdf,application/pdf" multiple hidden>
+      <button id="inboxChoose" class="secondary">Choose saved PDFs</button>
+      <button id="inboxWatch" class="secondary" hidden>Watch PDF folder</button>
+    </div>
+    <small id="inboxWatchState"></small>
+    <p id="inboxCount"></p>
+    <div id="inboxList"></div>
+    <p id="inboxProgress" role="status"></p>
+    <div id="inboxErrors" role="alert"></div>
+    <button id="inboxReview" disabled>Review batch</button>
+    <p>Original PDFs stay in this search. ChatGPT runs only after you confirm and start analysis.</p>
+  </div>
+  <p id="inboxNote" role="status"></p>
+</dialog>
+<dialog id="connections" aria-labelledby="connectionsHeading">
+  <div class="line"><h2 id="connectionsHeading">Team connections</h2><button id="closeConnections" class="secondary">Close</button></div>
+  <div class="actions" id="connectionActions">
+    <button id="openProfileImport" disabled>Save profile PDFs</button>
+    <button id="queueCollect" aria-haspopup="dialog" disabled>Collect missing profiles</button>
+    <button id="queueOpen" class="secondary" aria-haspopup="dialog" disabled>Test one profile</button>
+    <button id="indexConnections" class="secondary" disabled>Index saved profiles</button>
+  </div>
+  <small id="indexStatus" role="status"></small>
+  <small id="queueHint">Import a connections list to begin.</small>
+  <a id="removedCsv" href="/api/connections/removed.csv" download hidden>Download removed connections CSV</a>
+  <details id="connectionImport">
+    <summary>Import connections</summary>
+    <p>Choose only Connections.csv from the unzipped LinkedIn archive. Choose one or more CSVs and label each teammate’s list. Only import lists you have permission to use.</p>
+    <form id="connectionsForm">
+      <label>Whose connections?<input id="listOwner" name="owner" maxlength="100" required placeholder="e.g. Sample Owner" list="knownOwners"></label>
+      <datalist id="knownOwners"></datalist>
+      <label>Connections.csv<input id="listFile" type="file" name="file" multiple accept=".csv" required></label>
+      <div id="fileOwners" hidden></div><button id="importList">Import</button>
+    </form>
+    <small>Saved locally across searches. Imports add or update people by profile link. Email addresses are ignored.</small>
+  </details>
+  <details id="profileBatch" hidden>
+    <summary>Bulk import PDFs, HTML or text</summary>
+    <p>Choose one or more authorized files. The app matches profile URLs across all lists and saves the extracted text locally. For files without a URL, choose Add text beside the person.</p>
+    <label>Profile files<input type="file" id="profileFiles" multiple accept=".pdf,.txt,.htm,.html"></label>
+    <label class="localCheck"><input type="checkbox" id="upgradePartial"> Replace existing text only when it lacks Experience and the matching PDF includes it.</label>
+    <button id="saveProfileFiles">Import matching files</button>
+    <div id="batchNote" role="status"></div>
+    <div id="batchErrors"></div>
+  </details>
+  <div id="connectionNote" role="status"></div>
+  <div id="connectionFilters" hidden>
+    <label>Search<input type="search" id="connectionQuery" placeholder="Name, job title or company" maxlength="250"></label>
+    <label>Connected to<select id="connectionOwner"></select></label>
+    <label>Profile status<select id="connectionStatus"><option value="">All profiles</option><option value="needs">Needs PDF</option></select></label>
+  </div>
+  <div id="pdfChecklist" hidden>
+    <p>Missing text or no readable Experience section. Review the list before obtaining files.</p>
+    <button class="secondary" id="downloadNeedsPdf">Download checklist CSV</button>
+  </div>
+  <div class="line">
+    <strong id="connectionCount" aria-live="polite"></strong>
+    <button class="linkButton" id="removeList" hidden>Remove this list</button>
+  </div>
+  <div id="connectionRows"></div>
+  <div class="line" id="connectionPages" hidden>
+    <button class="secondary" id="connectionPrevious">Previous</button>
+    <span id="connectionPage"></span>
+    <button class="secondary" id="connectionNext">Next</button>
+  </div>
+</dialog>
+
+<header><div><h1>Recruiting Engine</h1><p>Local candidate research</p></div><div class="account"><span id="accountStatus">Not signed in</span><button id="login">Continue with ChatGPT</button><details id="accountSettings"><summary>Settings</summary><label>Saved ChatGPT account<select id="accounts"><option value="">Add account</option></select></label><button id="switchAccount" class="secondary">Sign in to selected account</button><a href="https://chatgpt.com/#settings/Usage" target="_blank" rel="noopener noreferrer">Manage ChatGPT usage</a><button id="logout" class="secondary">Sign out</button><button id="demo" class="secondary">Try fictional demo</button></details></div></header>
+<main>
+<div id="desk">
+  <div id="accountStrip" aria-label="Accounts" role="group">
+    <div class="accountItem">
+      <div class="accountInfo"><strong id="chatLabel">ChatGPT</strong><span id="chatIdentity" role="status">Checking…</span></div>
+      <button id="connectChat" class="secondary" hidden>Sign in</button>
+    </div>
+    <div class="accountItem" id="linkedinAccount">
+      <div class="accountInfo"><strong id="linkedinLabel" title="LinkedIn session in the app browser">LinkedIn</strong><span id="linkedinIdentity" role="status">Checking…</span></div>
+      <div class="accountActions">
+        <button id="linkedinRefresh" class="linkButton" aria-label="Refresh LinkedIn account" title="Refresh LinkedIn account" disabled>
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+        </button>
+        <button id="linkedinSignIn" class="secondary" hidden>Sign in</button>
+        <button id="linkedinCheck" class="secondary" hidden>Check account</button>
+        <button id="linkedinSwitch" class="secondary" hidden>Switch account</button>
+        <button id="linkedinLogout" class="linkButton" hidden>Sign out</button>
+      </div>
+    </div>
+    <p id="linkedinNote" class="fine" role="status" hidden></p>
+  </div>
+  <div id="deskMessage" role="status" hidden></div>
+  <div id="backgroundJobs" hidden>
+    <h1>Jobs</h1>
+    <section>
+      <div class="line"><h2 id="jobRunHeading">Connection collection</h2><button id="jobRunOpen" hidden>View progress</button></div>
+      <p id="jobRunState">No collection running.</p>
+      <progress id="jobRunMeter" aria-label="Collection progress" hidden></progress>
+      <p id="jobRunLast"></p>
+      <a href="/api/connections/removed.csv" download>Download removed connections CSV</a>
+    </section>
+  </div>
+  <div id="home" hidden>
+    <div class="line"><div><p class="eyebrow">Recruiter workspace</p><h1>My searches</h1></div><button id="startNew">＋ New search</button></div>
+    <div id="savedSearches"></div>
+  </div>
+  <div id="workflow" hidden>
+    <div id="steps" aria-label="Search progress">
+      <span>Job details</span><i></i><span>Find &amp; analyze</span><i></i><span>Review</span>
+    </div>
+    <div id="newIntro" hidden><h1>New search</h1><p>Start with a job description. We’ll search saved profiles first, then look for new public profiles.</p></div>
+    <div id="jobView" hidden>
+      <div class="line">
+        <div><h1 id="jobName"></h1><p id="jobMeta"></p><p id="jobDescription" hidden></p></div>
+        <button id="changeView" class="secondary">View candidates</button>
+      </div>
+      <form id="descriptionEditor" hidden>
+          <label>Search description<input id="editDescription" maxlength="240"></label>
+          <button>Save description</button>
+          <button id="cancelDescription" class="secondary" type="button">Cancel</button>
+        </form>
+        <div class="infoActions">
+          <button id="changeDescription" class="linkButton" type="button">Add description</button>
+        <button id="addConnections" type="button" class="linkButton">Add connections to ranking</button>
+        <button id="enrichPdf" type="button" class="linkButton">Enrich with PDF</button>
+        <button id="searchSaved" type="button" class="linkButton">Search saved profiles</button>
+        <button id="showSearchInfo" class="linkButton" type="button">View JD &amp; settings</button>
+        <details id="requirements"><summary>Job requirements</summary><div id="criteriaList"></div></details>
+      </div>
+      <div id="workView">
+        <section class="workCard">
+          <div class="line"><h2>Search progress</h2><button class="secondary" id="pauseWork" hidden>Pause</button></div>
+          <div id="progressLines"></div><p id="catalogueNote" hidden></p>
+          <p id="activity" role="status" aria-live="polite"></p>
+          <div class="actions">
+            <button id="resumeSearch">Find candidates</button>
+            <button id="collectProfiles" class="secondary">Collect profiles</button>
+            <button id="reconnect" class="secondary" hidden>Check LinkedIn sign-in</button>
+          </div>
+        </section>
+        <section id="manualProfiles" class="workCard" hidden>
+          <div class="line"><h2>Save profile PDFs</h2><span id="manualCount"></span></div>
+          <p>Sign in to LinkedIn above, open one profile and choose <b>Save PDF</b>. Originals are stored in this search’s database. Analysis starts separately. LinkedIn may restrict access for high-volume downloads.</p>
+          <div id="manualList"></div>
+        </section>
+        <section id="pendingCard" hidden>
+          <div class="line"><h2 id="pendingTitle">Ready for analysis</h2><button id="selectToggle" class="linkButton">Clear selection</button></div>
+          <small id="pendingReviewMode"></small>
+          <div id="pendingList"></div>
+          <label class="consent"><input type="checkbox" id="allowAnalysis">I’m authorized to send the selected profiles to ChatGPT for analysis.</label>
+          <button id="runAnalysis">Analyze selected</button>
+        </section>
+      </div>
+      <div id="resultView" hidden>
+        <div class="line">
+          <h2 id="resultTitle"></h2>
+          <div class="actions" id="downloads">
+            <a id="getExcel" class="primary secondary" download>Download Excel</a>
+            <a id="getPackage" class="primary" download>Download complete report</a>
+          </div>
+        </div>
+        <p id="resultNote"></p>
+        <div id="resultBar">
+          <input type="search" id="findPerson" aria-label="Filter candidates" placeholder="Find by name, title or company">
+          <select id="resultSource" aria-label="Candidate source"><option value="all">All sources</option></select>
+          <select id="resultScope" aria-label="Candidate list"><option value="ranked">Ranked profiles</option><option value="other">Awaiting review</option></select>
+        </div>
+        <small id="sourceHint" hidden>Ranks and downloads cover the full list.</small>
+        <div id="rankings"></div>
+        <p class="fine" id="reportHint">The complete report includes Excel, a browser report and source files. Unzip the folder before opening. Share only with authorized reviewers.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="modelSettings">
+  <div><strong>New searches</strong><small>Saved searches keep their original settings.</small></div>
+  <label>Model<select id="model"></select></label>
+  <label>JD extraction<select id="jdThinking" aria-describedby="thinkingHelp" disabled><option value="">Model default</option></select></label>
+  <label>Public search<select id="thinkingLevel" aria-describedby="thinkingHelp" disabled><option value="">Model default</option></select></label>
+  <label>Profile analysis<select id="profileThinking" aria-describedby="thinkingHelp" disabled><option value="">Model default</option></select></label>
+  <small id="thinkingHelp">Sign in to see available levels.</small>
+</div>
+<div id="message" role="status" hidden></div><div class="toolbar"><label>Recruiter collection method<select id="collectionMethod"><option value="text">Profile text</option><option value="pdf">Original PDF</option></select></label><label class="saved">Saved search<select id="jobs"><option value="">New search</option></select></label><a href="#results" id="jumpResults" hidden>View results ↓</a><button id="newJob" class="secondary">New search</button></div>
+<section id="welcome"><h2>1. Upload the job description</h2>
+<label class="searchDescription">Search description (optional)<input id="searchDescription" maxlength="240" placeholder="e.g. Payments team · Tokyo · second shortlist"></label>
+<label class="upload">Choose PDF, Word or text file<input type="file" id="jdFile" accept=".pdf,.doc,.docx,.txt,.md,.csv,.rtf"></label><details id="jdDetails"><summary>Or paste / edit the job description</summary><textarea id="jd" rows="8" placeholder="Paste the job description"></textarea></details><div class="two"><label>Job title (optional)<input id="title" placeholder="Fintech Project Manager"></label><label>Required languages<input id="languages" value="English, Japanese"></label></div><div class="two"><label>Country<input id="country" value="Japan"></label><label>City<input id="city" value="Tokyo"></label></div><div class="two"><label>Analysis output language<select id="outputLanguage"><option value="English">English</option><option value="Japanese">日本語</option></select></label>
+<label class="simple">New public profiles<input type="number" id="target" min="0" step="1" value="50" required></label></div>
+<div class="simple two"><label>Connections<input type="number" id="savedTarget" min="0" step="1" value="50" required></label>
+<label>Saved public profiles<input type="number" id="publicSavedTarget" min="0" step="1" value="50" required></label></div>
+<p class="simple muted">Choose how many matches to return from each source. Use 0 to skip a source. Connections take priority for duplicate links.</p>
+<div class="simple actions"><button id="findCandidates">Find candidates →</button><button id="newSaved" class="secondary">Search saved profiles</button>
+<span id="docState" role="status"></span></div>
+<p class="muted" id="modelNote">Sign in to use your ChatGPT plan. No API key needed.</p><button id="analyze">Analyze job description</button></section>
+<section id="role" hidden><div class="sectionHead"><h2>2. Search for candidates</h2><button id="showAdvancedInfo" type="button" class="secondary">View JD &amp; settings</button><button id="deleteJob" class="danger">Delete search</button></div><h3 id="roleTitle"></h3><div id="jdWarning" class="evidence flag" role="status" hidden></div><p class="muted">First group: occupation and equivalent titles from this JD. Second and third groups: optional search refinements.</p><div class="three"><input id="term0" aria-label="Occupational search terms from JD" title="Broad occupation and equivalent titles from this JD"><input id="term1" aria-label="JD search refinement 1"><input id="term2" aria-label="JD search refinement 2"></div><div class="actions"><button id="approve">Confirm search terms</button><a class="primary" id="searchLink" target="_blank" rel="noopener noreferrer" hidden>Open LinkedIn search</a></div><p id="locationNote" class="muted"></p><div id="manualSearch" hidden><label>Short LinkedIn search (editable)<input id="manualQuery" placeholder="Role and location from this JD"></label><div id="shortSearches" class="actions"></div></div><div id="discovery" hidden><label>Maximum unique public candidates<input id="publicLimit" type="number" min="0" step="1" value="50"></label><label>Maximum unique internal candidates<input id="internalLimit" type="number" min="0" step="1" value="50"></label><button id="saveSourceLimits" class="secondary">Save search limits</button><p id="sourceStats" class="muted"></p><label>Broad public-profile search<input id="publicQuery" placeholder="Occupation and location from approved JD"></label><div class="actions"><button id="discover">Find public candidates</button><button id="recoverPublic" class="secondary">Recover saved citations (0 model calls)</button><button id="discoverStop" class="secondary" disabled>Stop</button></div><p id="discoveryCount" class="muted" role="status"></p><details id="publicTracePanel" hidden><summary>Inspect last public search trace (local)</summary><p class="muted">Requested query, actual reported search calls and source URLs, parser counts and generated response. No authentication credentials. Public profile information may be present; review before sharing.</p><pre id="publicTrace" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:32rem;overflow:auto"></pre></details><details><summary>How public search works</summary><p class="muted">Find distinct people whose public evidence supports the requested occupation, up to your public-source limit. Industry experience and specialist skills are evaluated in the JD evidence assessment, not required to discover a profile. An empty initial batch stops immediately with a diagnostic trace. After progress, search stops at the target or after three batches without new role-matched leads. ChatGPT finds cited profiles in batches. The app saves them without scoring. Collect profile text or PDFs, then analyze the batch against the JD. Uses cached search only, with no direct LinkedIn requests. Results may be incomplete.</p></details>
+<details id="publicLinks" hidden><summary id="publicLinksSummary">Public search links</summary>
+<div id="discoveryResults"></div></details>
+<details><summary>Search your own LinkedIn network</summary><p>Use a short search above and apply LinkedIn location and connection filters yourself. If permitted, select and copy the visible People results and paste them here. The preview is processed locally with Python, without ChatGPT calls or automated browser access.</p><label>Paste visible search results<textarea id="searchPageText" rows="6" placeholder="Copy the visible result cards, including names, connection degrees, headlines and snippets."></textarea></label><label><input type="checkbox" id="pageAuthorized"> I am authorized to process this copied text.</label><div class="actions"><button id="screenPage">Preview keyword evidence (0 model calls)</button><button id="clearPage" class="secondary">Clear preview</button></div><p id="pageStatus" role="status" class="muted"></p><div id="pageResults"></div></details></div><details><summary>View JD requirements and keywords</summary><p id="roleSummary"></p><p id="keywords"></p><div id="criteria"></div></details></section>
+<section id="results" hidden tabindex="-1">
+<div class="sectionHead resultsHead"><h2>3. Candidate results</h2><span id="count" class="muted"></span>
+<a id="jumpReport" href="#review" hidden>Recruiter report ↓</a><a id="jumpUpload" href="#import">Downloaded PDFs / batch analysis ↓</a></div><div class="two"><input id="filter" placeholder="Search candidates" aria-label="Search candidates"><select id="sort" aria-label="Sort results"><option value="score">Highest evidence score</option><option value="pdf">PDF-reviewed candidates by score</option><option value="initial">Initial evidence score</option><option value="original">Import order</option><option value="name">Name</option></select></div><p id="copyHint" class="muted" hidden>Copy &amp; open puts the dated PDF filename on your clipboard and opens a new tab. Paste it in Save As. Select a name for details.</p>
+<div id="pdfBatch" hidden>
+  <div class="actions">
+    <button id="downloadOutstanding" type="button" disabled>Download all outstanding PDFs</button>
+    <button id="saveOutstandingHtml" type="button" disabled>Save all outstanding HTML profiles</button>
+    <button id="stopOutstanding" type="button" class="secondary" hidden>Stop downloads</button>
+    <span class="muted">Filtered list only · Skips saved profiles · No analysis</span>
+  </div>
+  <p class="muted">HTML uses your signed-in server browser and saves the loaded profile text only. Separate detail pages may contain more information. Automated visits can put your account at risk.</p>
+  <p id="outstandingStatus" class="muted" role="status"></p>
+</div>
+<div id="cards"></div></section>
+<section id="import" hidden tabindex="-1"><div class="sectionHead"><h2 id="importHeading">4. PDF history / batch analysis</h2>
+<a href="#results">↑ Back to results</a></div><div id="downloadQueue" hidden>
+<details id="pageImport">
+  <summary>Import a saved profile page (.html)</summary>
+  <p class="muted">Expand the experience and education sections before saving the page in your browser. Only text present in the file can be extracted. The server does not open LinkedIn.</p>
+  <label>Saved HTML file<input id="pageFile" type="file" accept=".html,.htm,text/html"></label>
+  <div id="pageCheck" hidden>
+    <label>Match to an existing candidate without a saved source<select id="pageCandidate"></select></label>
+    <p id="pageMatch" class="muted"></p>
+    <label>Review the text and remove unrelated or private information<textarea id="pageText" rows="12"></textarea></label>
+    <label><input class="downloadCheck" type="checkbox" id="pageConfirm"> I checked the identity and the text I am authorized to use.</label>
+    <button type="button" id="pageSave">Save reviewed text only</button>
+  </div>
+  <p role="status" class="muted" id="pageNote"></p>
+</details>
+<h3>Saved PDFs and profile text</h3>
+<p class="muted">Download as many profiles as you want first. Previously analyzed PDFs are also listed here, without moving or reanalyzing them. Saving a new PDF never calls ChatGPT or changes its score. Select pending files for analysis.</p>
+<div class="actions">
+  <button id="selectPending" class="secondary">Select all pending</button>
+  <button id="clearDownloadSelection" class="secondary">Clear selection</button>
+  <button id="refreshDownloads" class="secondary">Refresh downloads</button>
+</div>
+<div id="downloadedItems"></div>
+<label><input id="downloadAuthorized" class="downloadCheck" type="checkbox"> I am authorized to send the selected candidates' professional evidence to ChatGPT for analysis.</label>
+<div class="actions">
+  <button id="analyzeSelected" disabled>Analyze selected files</button>
+  <button id="stopDownloaded" class="secondary" disabled>Stop after current file</button>
+</div>
+<p id="downloadedStatus" class="muted" role="status"></p>
+</div>
+<div id="recruiterPdf"><h3>Import candidate PDFs</h3><p class="muted">Open a profile in your browser and choose Save to PDF. Select the downloaded PDFs together (extract ZIP files first). The engine matches identities locally, analyzes clear matches automatically, and asks only about uncertain identities.</p><label class="upload">Choose candidate PDFs<input type="file" id="candidatePdfs" accept=".pdf,application/pdf" multiple></label><label><input type="checkbox" id="pdfAuthorized"> I am authorized to process these profiles and send their professional evidence to ChatGPT.</label><div class="actions"><button id="previewPdfs">Analyze PDF batch</button><button id="pdfStop" class="secondary" disabled>Stop</button></div><p id="pdfBatchStatus" role="status"></p><div id="pdfPreview"></div><button id="analyzePdfs" hidden>Analyze confirmed exceptions</button></div><details id="advancedImport"><summary>Advanced: optional manual text import / fictional demo</summary><p class="muted">Not needed for the normal PDF workflow. Import only authorized candidate data.</p><div class="two"><label>Name<input id="name" placeholder="Candidate name"></label><label>Profile link (optional)<input id="profile_url" type="url" placeholder="https://www.linkedin.com/in/…"></label></div><label>Profile text<textarea id="profile_text" rows="5" placeholder="Paste professional experience, skills and language information"></textarea></label><details><summary>Optional information</summary><div class="two"><label>Location<input id="location"></label><label>Known email<input id="email" type="email"></label><label>Current title<input id="current_title"></label><label>Current company<input id="current_company"></label><label>Previous title<input id="previous_title"></label><label>Previous company<input id="previous_company"></label></div></details><button id="add">Analyze candidate</button><details><summary>Import a JSON batch</summary><input id="batch" type="file" accept=".json,application/json"><div class="actions"><button id="batchRun">Analyze batch</button><button id="batchStop" class="secondary" disabled>Stop</button></div></details></details></section>
+<section id="review" hidden>
+  <div class="sectionHead"><h2>5. Recruiter report</h2><a href="#results">↑ Back to results</a></div>
+  <p id="reviewCount" role="status"></p>
+  <p class="muted">All completed PDF and saved-page analyses for this search, ranked by job evidence score. Stage 3 filters do not change this list. Unfinished profiles are excluded.</p>
+  <div id="reviewList"></div>
+  <div class="actions"><a id="reviewZip" class="primary" download hidden>Download recruiter report (.zip)</a></div>
+  <p class="muted">Extract the ZIP, then open Report.html or Candidates.xlsx. Keep the profiles folder alongside both files so links work. The ZIP contains confidential candidate information and original documents. Share only with authorized reviewers.</p>
+</section>
+<div id="access" hidden><p>Sign in to ChatGPT above to start a search or analyze profiles.</p></div>
+<p class="fine simple" id="privacy">Candidate records are saved locally. Scores reflect documented job requirements and need human review.</p>
+</main>
+<dialog id="searchInfo" aria-labelledby="infoTitle">
+  <div class="infoTop">
+    <div><small>Saved search</small><h2 id="infoTitle"></h2></div>
+    <button class="secondary" id="dismissInfo" type="button" autofocus>Close ×</button>
+  </div>
+  <div id="infoButtons" aria-label="Saved search information">
+    <button id="viewDescription" aria-controls="descriptionPane">Job description</button>
+    <button id="viewConfiguration" aria-controls="configurationPane">Search settings</button>
+  </div>
+  <div id="descriptionPane" tabindex="0">
+    <p id="jdCaption"></p>
+    <div id="savedDescription"></div>
+    <details id="editedDescription" hidden>
+      <summary>View edited text used for analysis</summary>
+      <div id="analysisDescription"></div>
+    </details>
+  </div>
+  <dl id="configurationPane" tabindex="0" hidden></dl>
+</dialog>
+<dialog id="collectDialog" aria-labelledby="collectTitle">
+  <h2 id="collectTitle">Collect profiles?</h2>
+  <p id="collectionExplanation"></p>
+  <p id="collectNotice">This uses the signed-in browser. LinkedIn may restrict the account. Only proceed if authorized.</p>
+  <p>Analysis starts separately after you choose candidates.</p>
+  <div class="actions"><button id="cancelCollect" class="secondary" autofocus>Cancel</button><button id="confirmCollect">Start collection</button></div>
+</dialog>
+<dialog id="personDialog" aria-labelledby="personName">
+  <div class="drawerTop"><span id="personRank"></span><button id="closePerson" class="secondary" autofocus>Close ×</button></div>
+  <div id="personInfo"></div>
+  <div class="drawerBottom"><button id="prevPerson" class="secondary">← Previous</button><button id="nextPerson">Next candidate →</button></div>
+</dialog>
+
+<dialog id="remoteDialog" aria-label="Server-side LinkedIn profile browser">
+<div class="remoteHead">
+  <div><h2>Server browser · <span id="remoteCandidate"></span></h2>
+    <p>PDF in database · <code id="remoteFilename"></code></p></div>
+  <div class="remoteHeadActions">
+    <button id="remoteContinue" hidden>Continue to candidate</button>
+    <button id="remoteSave" disabled title="F8 or Ctrl+Shift+S">Save PDF</button>
+    <button id="remoteConfirm" class="secondary" hidden>Confirm this PDF</button>
+    <button id="remoteClose" class="secondary">Close candidate tab</button>
+  </div>
+</div>
+<p id="remoteStatus" role="status" class="muted"></p>
+<div class="remoteControls" hidden>
+  <button id="remoteLogin" class="secondary">LinkedIn Sign in</button>
+  <button id="remoteSwitchTab" class="secondary">Switch LinkedIn / Google tab</button>
+  <button id="remoteProfile" class="secondary">Return to candidate</button>
+  <button id="remoteFocusEmail" class="secondary">Focus email</button>
+  <button id="remoteFocusPassword" class="secondary">Focus password</button>
+  <button id="remoteUp" class="secondary">Scroll ↑</button>
+  <button id="remoteDown" class="secondary">Scroll ↓</button>
+  <button id="remotePageUp" class="secondary remotePage">Page ↑</button>
+  <button id="remotePageDown" class="secondary remotePage">Page ↓</button>
+  <button id="remoteRefresh" class="secondary">Refresh screenshot</button>
+  <label>Fallback: type text into selected field
+    <input id="remoteType" type="password" autocomplete="off" placeholder="Optional: use when direct typing is unavailable"></label>
+  <button id="remoteTypeSend" class="secondary">Type</button>
+  <label>Special key<select id="remoteKey">
+    <option value="">Choose…</option>
+    <option>Tab</option><option>Shift+Tab</option><option>Enter</option>
+    <option>Space</option><option>Backspace</option><option>Escape</option>
+    <option>ArrowUp</option><option>ArrowDown</option>
+  </select></label>
+</div>
+<div class="remoteViewport" hidden><img hidden id="remoteScreen" tabindex="0" draggable="false" alt="Interactive picture of server browser. Click a form field and type directly using your keyboard."></div>
+<p class="muted" id="remoteHelp" hidden>Click a field in the pictured page, then type on your keyboard. A Google sign-in popup will appear in this viewer; use Switch LinkedIn / Google tab if necessary. Finish the sign-in before returning to the candidate. Only one server viewer can be active at a time.</p>
+</dialog>
+<button id="downloadToast" class="secondary" type="button" role="status" hidden
+  aria-label="PDF download confirmation; click to dismiss"></button>
+<footer>Human review only. Scores describe documented job-related evidence, not hiring suitability. External profile links open in your own browser. No automated outreach. Candidate data is stored locally; authorized profile evidence is sent to ChatGPT for analysis.</footer></body></html>
